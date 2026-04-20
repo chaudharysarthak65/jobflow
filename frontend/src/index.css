@@ -1,0 +1,146 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+
+/* ===== Custom Design System ===== */
+@theme {
+  --color-primary-50: #eef2ff;
+  --color-primary-100: #e0e7ff;
+  --color-primary-200: #c7d2fe;
+  --color-primary-300: #a5b4fc;
+  --color-primary-400: #818cf8;
+  --color-primary-500: #6366f1;
+  --color-primary-600: #4f46e5;
+  --color-primary-700: #4338ca;
+  --color-primary-800: #3730a3;
+  --color-primary-900: #312e81;
+
+  --color-accent-400: #f472b6;
+  --color-accent-500: #ec4899;
+  --color-accent-600: #db2777;
+
+  --color-success-500: #22c55e;
+  --color-warning-500: #f59e0b;
+  --color-danger-500: #ef4444;
+
+  --color-dark-50: #f8fafc;
+  --color-dark-100: #f1f5f9;
+  --color-dark-200: #e2e8f0;
+  --color-dark-300: #cbd5e1;
+  --color-dark-400: #94a3b8;
+  --color-dark-500: #64748b;
+  --color-dark-600: #475569;
+  --color-dark-700: #334155;
+  --color-dark-800: #1e293b;
+  --color-dark-900: #0f172a;
+  --color-dark-950: #020617;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ===== Base Styles ===== */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary-400) transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== Dark Mode ===== */
+.dark body {
+  background-color: var(--color-dark-950);
+  color: var(--color-dark-100);
+}
+
+/* ===== Glass Effect ===== */
+.glass {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.dark .glass-light {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ===== Gradient Backgrounds ===== */
+.gradient-mesh {
+  background: 
+    radial-gradient(at 40% 20%, rgba(99,102,241,0.15) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, rgba(236,72,153,0.1) 0px, transparent 50%),
+    radial-gradient(at 0% 50%, rgba(99,102,241,0.08) 0px, transparent 50%),
+    radial-gradient(at 80% 100%, rgba(236,72,153,0.06) 0px, transparent 50%);
+}
+
+.dark .gradient-mesh {
+  background: 
+    radial-gradient(at 40% 20%, rgba(99,102,241,0.2) 0px, transparent 50%),
+    radial-gradient(at 80% 0%, rgba(236,72,153,0.15) 0px, transparent 50%),
+    radial-gradient(at 0% 50%, rgba(99,102,241,0.1) 0px, transparent 50%),
+    radial-gradient(at 80% 100%, rgba(236,72,153,0.08) 0px, transparent 50%),
+    var(--color-dark-950);
+}
+
+/* ===== Animations ===== */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.dark .skeleton {
+  background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary-400);
+  border-radius: 3px;
+}
+
+/* ===== Status Badge Colors ===== */
+.status-pending { background: #fef3c7; color: #92400e; }
+.status-reviewed { background: #dbeafe; color: #1e40af; }
+.status-shortlisted { background: #d1fae5; color: #065f46; }
+.status-interview { background: #ede9fe; color: #5b21b6; }
+.status-offered { background: #dcfce7; color: #166534; }
+.status-rejected { background: #fee2e2; color: #991b1b; }
+
+.dark .status-pending { background: rgba(254,243,199,0.15); color: #fbbf24; }
+.dark .status-reviewed { background: rgba(219,234,254,0.15); color: #60a5fa; }
+.dark .status-shortlisted { background: rgba(209,250,229,0.15); color: #34d399; }
+.dark .status-interview { background: rgba(237,233,254,0.15); color: #a78bfa; }
+.dark .status-offered { background: rgba(220,252,231,0.15); color: #4ade80; }
+.dark .status-rejected { background: rgba(254,226,226,0.15); color: #f87171; }
+
